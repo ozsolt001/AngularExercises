@@ -1,0 +1,14 @@
+<h1>Guess the number please</h1>
+<input type="number" placeholder="Please guess the number" [(ngModel)]="guessedNumber" min="1" max="100" />
+
+<button (click)="Guess()" (keydown.enter)="Guess()" >Guess</button>
+<button (click)="ResetTheGame()" [disabled]="CanResetTheGame()" >Reset the game</button>
+
+<h2>
+    {{ this.gameOutcome === true ? "You won! Congratulation!" : this.gameOutcome === false ? "Sorry for your loss!" 
+    : !this.previousGuessedNumber ?  "Type in a number" : (this.previousGuessedNumber > this.solution)
+        ? "The number is lower!" : "The number is higher!" }}
+</h2>
+<h2>
+    {{ "You have only " + this.attempts + " attemts left" }}
+</h2>

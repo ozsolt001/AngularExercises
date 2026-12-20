@@ -1,0 +1,24 @@
+<div class="game-container">
+  <h1>Tic Tac Toe</h1>
+
+  @if (!this.winner && !this.isDraw) {
+    <div class="turn-indicator">Player {{ currentPlayer }}'s turn</div>
+  }
+  <div class="board">
+    @for (cell of this.board; track cell; let idx = $index) {
+      <div class="cell" (click)="makeMove(idx)">
+        {{ cell }}
+      </div>
+    }
+  </div>
+
+  @if (winner) {
+    <div class="winner">Player {{ winner }} wins!</div>
+  }
+
+  @if (isDraw && !winner) {
+    <div class="draw-message">It's a draw</div>
+  }
+
+  <button (click)="resetGame()">Reset the game</button>
+</div>

@@ -1,0 +1,10 @@
+<p>Combine latest works!</p>
+
+<ul>
+    @for (pair of combinedValues; track $index) {
+        <li>{{ pair[0] }} - {{ pair[1] }}</li>
+    }
+    @for (pairwise of combinedPairwiseValues; track $index) {
+        <li>{{ pairwise[0] }} - {{ pairwise[1] }}</li>
+    }
+</ul>

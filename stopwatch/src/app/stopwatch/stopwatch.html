@@ -1,0 +1,11 @@
+<!doctype html>
+<div class="stopwatch-container">
+    <h1>{{ timer | number:'1.1-1' }}</h1>
+    <div class="controls">
+        <button (click)="startStopToggle()">
+            {{this.isRunning ? "Stop" : "Start"}}
+        </button>
+
+        <button (click)="resetTheWatch()" [disabled]="!this.timer">Reset the watch</button>
+    </div>
+</div>
